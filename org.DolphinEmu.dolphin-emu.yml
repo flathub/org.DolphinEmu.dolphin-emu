@@ -21,11 +21,6 @@ finish-args:
   - --allow=bluetooth
   - --filesystem=xdg-run/app/com.discordapp.Discord:create
   - --filesystem=xdg-run/app/com.discordapp.DiscordCanary:create
-  # required for screensaver inhibition on desktops with
-  # old or defective portal implementations.
-  - --talk-name=org.freedesktop.ScreenSaver
-  - --talk-name=org.xfce.ScreenSaver
-  - --talk-name=org.mate.ScreenSaver
   # required for Gamescope on Steam Deck
   - --filesystem=xdg-run/gamescope-0:ro
 modules:
