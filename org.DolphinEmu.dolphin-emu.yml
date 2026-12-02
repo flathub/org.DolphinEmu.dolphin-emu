@@ -6,7 +6,9 @@ command: dolphin-emu-wrapper
 rename-desktop-file: dolphin-emu.desktop
 rename-icon: dolphin-emu
 finish-args:
-  - --device=all
+  - --device=dri
+  - --device=input
+  - --device-if=all:!has-input-device
   # the file picker uses portals but the set
   # game directory feature still needs this
   - --filesystem=host:ro
