@@ -41,6 +41,20 @@ modules:
           stable-only: true
           url-template: https://www.freedesktop.org/software/libevdev/libevdev-$version.tar.xz
 
+  - name: cubeb
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DBUILD_SHARED_LIBS=ON
+      - -DBUILD_TESTS=OFF
+      - -DBUILD_TOOLS=OFF
+      - -DUSE_SANITIZERS=OFF
+      - -DCMAKE_DISABLE_FIND_PACKAGE_Doxygen=ON
+    sources:
+      - type: git
+        url: https://github.com/mozilla/cubeb.git
+        commit: dcd7cddafa4b95776cf5d117549ad58e17f23764
+        disable-submodules: true
+
   - name: dolphin-emu
     buildsystem: cmake-ninja
     config-opts:
@@ -48,6 +62,7 @@ modules:
       - -DENABLE_ALSA=OFF
       - -DENABLE_SDL=ON
       - -DENABLE_EVDEV=ON
+      - -DUSE_SYSTEM_CUBEB=ON
       - -DDISTRIBUTOR=Flathub
     cleanup:
       - /share/man
@@ -59,7 +74,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/dolphin-emu/dolphin.git
-        commit: 3a5b3743b18da3e8f04cbc44f20dc50fbd3a9ef3
+        commit: 66e461847b41a53e2d8804d6672d61c356ea96af
         x-checker-data:
           type: json
           url: https://dolphin-emu.org/update/latest/beta
@@ -67,6 +82,13 @@ modules:
           version-query: .shortrev
           timestamp-query: .date
           is-main-source: true
+      # In order to prevent dolphin from trying to download mgba at build time
+      # we download it to .FetchContent/mgba, for it to work it has to be the
+      # exact same hash in Externals/mGBA/CMakeLists.txt
+      - type: git
+        url: https://github.com/mgba-emu/mgba.git
+        commit: 0b40863f64d0940f333fa1c638e75f86f8a26a33
+        dest: .FetchContent/mgba
       - type: file
         path: org.DolphinEmu.dolphin-emu.metainfo.xml
       - type: script
